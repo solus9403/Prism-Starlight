@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151330">
+<title>Prism Starlight · 구름 위의 수정 정원</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ddaaff' d='M20 0 25 15 40 20 25 25 20 40 15 25 0 20 15 15Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11102d;color:#fff9f4;font:15px/1.6 system-ui,sans-serif}
+canvas,main{position:fixed;inset:0;width:100%;height:100%;outline:none}
+main{background:linear-gradient(#11103252,#14123319 35%,#0f0b2c00 50%,#100931ce),url(night.png) center/cover;display:grid;place-items:center;grid-template-rows:auto 1fr auto;text-align:center;overflow:auto;padding:4vh 5vw}
+[hidden]{display:none!important}
+header,footer{display:flex;align-items:center;justify-content:space-between;width:100%;gap:18px;font-size:13px}
+header span{font:14px Georgia;letter-spacing:.21em}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+section{padding:3vh 0 14vh;text-shadow:0 2px 18px #180f36}
+h1{font:normal clamp(52px,8.4vw,140px)/1.04 Georgia,serif;letter-spacing:-.055em;margin:0 0 16px}
+h1 em{font-weight:400}p{letter-spacing:.32em;margin:0 0 38px}
+button{font:inherit;cursor:pointer;border:1px solid #fff8;color:inherit;background:#1a153cbf;border-radius:48px;padding:9px 20px;backdrop-filter:blur(12px)}
+button:hover{background:#433566}button:disabled{cursor:progress}
+#start{background:#fff8f1;color:#251535;min-width:185px;padding:13px 26px;font-weight:600;box-shadow:0 6px 28px #25134244}
+#start:hover{background:white;box-shadow:0 0 28px #ffddff77}
+#msg{display:block;margin-top:16px;min-height:24px;letter-spacing:.04em;font-size:14px}
+nav{position:fixed;right:14px;top:14px;display:flex;gap:8px;font-size:13px}
+dialog{color:inherit;background:#171531f5;border:1px solid #e7d9ff50;max-height:90vh;overflow:auto;border-radius:22px;padding:25px 34px;width:min(92vw,415px)}
+dialog::backdrop{background:#08071b99}h2{margin:0;font-size:20px}dl{display:grid;grid-template-columns:auto 1fr;gap:10px}dt{color:#eed1ff}dd{text-align:right;margin:0}
+@media(max-width:650px){h1 em{display:block}footer{flex-direction:column}section{padding-bottom:2vh}p{font-size:13px}}
+</style>
+<canvas id="world" tabindex="0" aria-label="수정 정원 3D 화면"></canvas>
+<main id="cover">
+<header><span>✧　PRISM</span><a href="https://github.com/solus9403/Prism-Starlight" target="_blank" rel="noopener">GitHub ↗</a></header>
+<section><h1>Prism <em>Starlight</em></h1><p>구름 위의 수정 정원</p>
+<button id="start">정원 들어가기　→</button>
+<output id="msg" aria-live="polite"></output></section>
+<footer><span>PC에서 키보드와 마우스로 탐험하세요</span><button class="help">조작법 보기</button></footer>
+</main>
+<nav hidden><button class="help">조작법</button><button id="full">전체 화면</button></nav>
+<dialog><h2>정원 산책</h2><dl>
+<dt>화면 클릭</dt><dd>마우스로 둘러보기</dd><dt>W A S D</dt><dd>이동</dd><dt>Shift / Space</dt><dd>달리기 / 점프</dd>
+<dt>1 – 7</dt><dd>구역 이동</dd><dt>6 → M</dt><dd>꽃밭에서 유성우 보기</dd>
+<dt>V / R</dt><dd>전망 / 출발점</dd><dt>H / F</dt><dd>걸음 흔들림 / 자동 해상도</dd><dt>Esc</dt><dd>마우스 해제</dd>
+</dl><form method="dialog"><button>닫기</button></form></dialog>
+<script src="player.js"></script>
+</html>

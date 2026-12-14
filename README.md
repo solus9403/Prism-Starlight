@@ -4,11 +4,33 @@ A first-person walk through floating crystal gardens, built with Unity 6000.7.0f
 
 ![별빛 꽃밭에서 올려다본 오로라와 별똥별](docs/night.png)
 
-## 실행 방법
+## 웹에서 플레이하기 · Play in your browser
+
+[**Prism Starlight 열기 ↗**](https://solus9403.github.io/Prism-Starlight/)
+
+WebGL 2와 하드웨어 가속을 지원하는 데스크톱 브라우저에서 **정원 들어가기**를 선택하세요. 로딩 후 화면을 클릭하면 시점을 돌릴 수 있습니다. 조작에는 마우스와 키보드가 필요합니다. Esc로 마우스 잠금을 풀면 조작법과 전체 화면 버튼을 사용할 수 있습니다.
+
+### 로컬에서 웹 버전 실행하기
+
+저장소 루트에서 아래 명령을 실행하고 [로컬 플레이어](http://127.0.0.1:8319/)를 여세요. 브라우저의 파일 접근 제한 때문에 HTML 파일을 직접 여는 방식은 지원하지 않습니다.
+
+```sh
+python3 -m http.server 8319 --bind 127.0.0.1 --directory docs
+```
+
+### 웹 빌드 다시 만들기
+
+1. Unity Hub에서 6000.7.0f1의 Web Build Support 모듈을 설치합니다.
+2. Unity의 File → Build Profiles에서 Web으로 전환한 다음 Prism → Build for GitHub Pages를 선택합니다.
+3. 빌드 스크립트는 `Builds/Starlight`에서 빌드한 후 파일을 `docs/Build`로 복사합니다. 웹 화면의 소스는 `docs/index.html`과 `docs/player.js`입니다.
+4. `python3 Tools/check_web.py`로 압축 파일과 WebAssembly 헤더를 검사한 후 로컬 브라우저에서 실행합니다.
+5. 확인 후 변경 사항을 main에 커밋합니다. 이 저장소는 `docs` 내용을 `gh-pages` 브랜치 루트에 게시합니다. 원격 저장소에 쓰기 권한이 있는 관리자는 `git subtree push --prefix docs origin gh-pages`로 반영할 수 있습니다.
+
+## Unity에서 실행하기
 
 이 저장소를 복제하거나 Code → Download ZIP으로 내려받아 압축을 풀어 주세요. Unity 6000.7.0f1에서 제작하고 macOS에서 테스트했습니다.
 
-Unity Hub에서 이 폴더를 열고 `Assets/Scenes/Prism.unity`를 선택한 뒤 Play를 누르세요. 첫 화면은 1인칭입니다. Game 화면을 클릭하면 마우스가 고정됩니다. 실행 파일은 포함하지 않았습니다.
+Unity Hub에서 이 폴더를 열고 `Assets/Scenes/Prism.unity`를 선택한 뒤 Play를 누르세요. 첫 화면은 1인칭입니다. Game 화면을 클릭하면 마우스가 고정됩니다. Mac 앱은 별도 빌드가 필요합니다.
 
 | 조작 | 기능 |
 |---|---|
@@ -79,6 +101,6 @@ Unity 6000.7.0f1, Metal, Radeon Pro 560X. 1280×720 에디터 배치 모드에�
 
 ## License
 
-The original project code and shaders in `Assets/Art`, the procedurally generated artwork in `Assets/Isles`, the original scene content, and the documentation and preview are available under the [MIT License](LICENSE). Unity software, template content and third-party packages retain their own licenses. See `Packages/manifest.json` for dependencies.
+The original project code and shaders in `Assets/Art`, the procedurally generated artwork in `Assets/Isles`, the original scene content, and the web page source (index.html and player.js), build tools, documentation and preview are available under the [MIT License](LICENSE). Unity runtime components bundled in the web build, template content and third-party packages retain their own licenses. See `Packages/manifest.json` for dependencies.
 
 직접 제작한 코드, 셰이더, 절차적으로 생성한 리소스, 창작 장면과 문서에는 MIT 라이선스를 적용합니다. Unity 엔진과 템플릿, 외부 패키지에는 각각의 라이선스가 적용됩니다.

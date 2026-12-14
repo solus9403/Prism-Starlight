@@ -13,3 +13,5 @@
 .env
 .env.*
 *.mobileprovision
+
+/Data/Plugins/lib_burst_generated.*
