@@ -1,0 +1,15 @@
+/Library/
+/Temp/
+/Logs/
+/obj/
+/UserSettings/
+/Builds/
+.DS_Store
+*.csproj
+*.sln
+
+*.p12
+*.keystore
+.env
+.env.*
+*.mobileprovision
